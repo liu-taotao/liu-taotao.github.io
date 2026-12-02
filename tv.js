@@ -67,6 +67,10 @@ const TV_PHOTOS = [
   './mark/docs/jpg/selfziji1.jpg',
   './mark/docs/jpg/haibian.jpg',
   './mark/docs/jpg/haibian2.jpg',
+  './mark/docs/jpg/header.jpg',
+  './mark/docs/jpg/lach.jpg',
+  './mark/docs/jpg/seahi.jpg',
+  './mark/docs/jpg/school.jpg',
 ];
 
 (function initTV(){

@@ -1088,6 +1088,8 @@ const imageSources=[
   './mark/docs/jpg/me5.jpg','./mark/docs/jpg/qied.jpg','./mark/docs/jpg/shubiao.jpg',
   './mark/docs/jpg/sub6.jpg','./mark/docs/jpg/sub8.jpg','./mark/docs/jpg/selfziji.jpg',
   './mark/docs/jpg/selfziji1.jpg','./mark/docs/jpg/haibian.jpg','./mark/docs/jpg/haibian2.jpg',
+  './mark/docs/jpg/header.jpg','./mark/docs/jpg/lach.jpg','./mark/docs/jpg/seahi.jpg',
+  './mark/docs/jpg/school.jpg',
 ];
 function initBubbles(){
   const container=document.getElementById('bouncing-balls-container');
@@ -1211,12 +1213,13 @@ const ARTICLES=[
   {num:'13', doc:'amazing.md', title:'a totally crazy story', date:'2026-06-07', excerpt:'A truly incredible story'},
   {num:'14', doc:'cool.md',    title:'a draining storyline', date:'2026-06-27', excerpt:'This has truly been an exhausting and extreme journey'},
   {num:'15', doc:'badday.md',  title:"I'm always thinking—I've got so many dreams I want to make real", date:'2026-07-08', excerpt:'I keep circling back to the same question: how do I get there? Lately, it all feels more like a wish list than a plan.'},
-  {num:'17', doc:'life.md',  title:"While the result is certainly important, the process is equally significant.", date:'2026-09-13', excerpt:' Never give up.'},
-  {num:'18', doc:'different.md',  title:"This is a unique story.", date:'2026-09-23', excerpt:'So many words linger in my mind, yet I struggle to put them into speech. But I believe these things ought to be said.'},
+  {num:'17', doc:'life.md',  title:"While the result is certainly important, the process is equally significant", date:'2026-09-13', excerpt:' Never give up.'},
+  {num:'18', doc:'different.md',  title:"This is a unique story", date:'2026-09-23', excerpt:'So many words linger in my mind, yet I struggle to put them into speech. But I believe these things ought to be said.'},
+  {num:'19', doc:'ahaha.md',  title:"A different kind of feeling", date:'2026-12-03', excerpt:'I haven’t felt like this in such a long, long time, not sure how to put it into words.'},
 ];
 const FEATURED_DOCS=['badday.md','cool.md','amazing.md','pain.md'];
 const LATEST_DOCS=['vilasr.md', 'vacalith.md', 'begin.md', 'thought.md','fun.md', 'head.md','movie.md', 'heart.md','pm.md',
-                  'self.md', 'mind.md','pain.md','amazing.md','cool.md','badday.md','move.md','life.md', 'different.md'];
+                  'self.md', 'mind.md','pain.md','amazing.md','cool.md','badday.md','move.md','life.md', 'different.md', 'ahaha.md'];
 const articleByDoc=doc=>ARTICLES.find(a=>a.doc===doc);
 function docUrl(doc){return 'mark/mar.html?doc='+doc}
 

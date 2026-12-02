@@ -28,7 +28,7 @@ function getUrlParameter(name){
 // ── Docs list ──
 const docsList=[
   'vilasr.md','vacalith.md','begin.md','thought.md','fun.md','head.md','movie.md','heart.md','pm.md','self.md',
-  'mind.md','pain.md','amazing.md','cool.md','badday.md', 'move.md', 'life.md', 'different.md'
+  'mind.md','pain.md','amazing.md','cool.md','badday.md', 'move.md', 'life.md', 'different.md', 'ahaha.md'
 ];
 const docFile=getUrlParameter('doc')||'vilasr.md';
 const currentIdx=docsList.indexOf(docFile);
@@ -51,8 +51,9 @@ const docTitles={
   'cool.md':'a draining storyline',
   'badday.md':'how do I get there?',
   'move.md':'how do I get there?',
-  'life.md':'Never give up.',
-  'different.md':'This is a unique story.'
+  'life.md':'Never give up',
+  'different.md':'This is a unique story',
+  'ahaha.md':'A different kind of feeling'
 };
 
 // ── Update Prev/Next button titles ──
@@ -278,6 +279,8 @@ const imageSources=[
   './mark/docs/jpg/me5.jpg','./mark/docs/jpg/qied.jpg','./mark/docs/jpg/shubiao.jpg',
   './mark/docs/jpg/sub6.jpg','./mark/docs/jpg/sub8.jpg','./mark/docs/jpg/selfziji.jpg',
   './mark/docs/jpg/selfziji1.jpg','./mark/docs/jpg/haibian.jpg','./mark/docs/jpg/haibian2.jpg',
+  './mark/docs/jpg/header.jpg','./mark/docs/jpg/lach.jpg','./mark/docs/jpg/seahi.jpg',
+  './mark/docs/jpg/school.jpg',
 ];
 function initBubbles(){
   const container=document.getElementById('bouncing-balls-container');
