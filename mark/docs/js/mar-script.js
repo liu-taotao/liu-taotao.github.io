@@ -28,7 +28,7 @@ function getUrlParameter(name){
 // ── Docs list ──
 const docsList=[
   'vilasr.md','vacalith.md','begin.md','thought.md','fun.md','head.md','movie.md','heart.md','pm.md','self.md',
-  'mind.md','pain.md','amazing.md','cool.md','badday.md', 'move.md', 'life.md', 'different.md', 'ahaha.md'
+  'mind.md','pain.md','amazing.md','cool.md','badday.md', 'move.md', 'life.md', 'different.md', 'ahaha.md', 'kind.md'
 ];
 const docFile=getUrlParameter('doc')||'vilasr.md';
 const currentIdx=docsList.indexOf(docFile);
@@ -53,7 +53,8 @@ const docTitles={
   'move.md':'how do I get there?',
   'life.md':'Never give up',
   'different.md':'This is a unique story',
-  'ahaha.md':'A different kind of feeling'
+  'ahaha.md':'A different kind of feeling',
+  'kind.md':'A different kind of feeling'
 };
 
 // ── Update Prev/Next button titles ──

@@ -1,205 +1,207 @@
 ﻿<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tao Liu 刘 涛 💡</title>
+    <title>Tao Liu 刘 涛 — Portfolio</title>
+    <meta name="description" content="Tao Liu — engineer, thinker, and collector of small moments.">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="home.css">
-    <link rel="stylesheet" href="tv.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 </head>
 <body>
-    <!-- Background layers (kept as-is) -->
-    <div class="gif-bg-layer">
-        <img src="./mark/docs/jpg/contact-CYwNOxWg.gif" alt="">
-    </div>
-    <canvas id="particle-canvas"></canvas>
-    <div id="bouncing-balls-container"></div>
-    <div class="cursor-glow" id="cursor-glow"></div>
+    <!-- Custom cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <!-- Scroll progress -->
     <div class="scroll-progress" id="scroll-progress"></div>
 
-    <!-- Header -->
-    <header class="site-header" id="top">
-        <div class="site-title">
-            <h1><a href="#top">Tao Liu <span class="cn-name">刘 涛</span></a></h1>
-            <p class="site-subtitle">I hope my future will be filled with more happiness.</p>
-        </div>
-        <nav class="site-menu" aria-label="Primary">
-            <ul>
-                <li><a href="#thoughts">thoughts</a></li>
-                <li><a href="https://github.com/liu-taotao" target="_blank" rel="noopener noreferrer">github</a></li>
-                <li><a href="mailto:brainytao@gmail.com">email</a></li>
-                <li>
-                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-                        <i class="fas fa-moon"></i>
-                    </button>
-                </li>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="#top">Tao Liu <span class="logo-cn">刘 涛</span></a>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#life" class="nav-link"><span class="nav-dot"></span>Life</a></li>
+                <li><a href="#about" class="nav-link"><span class="nav-dot"></span>About</a></li>
+                <li><a href="#experience" class="nav-link"><span class="nav-dot"></span>Experience</a></li>
+                <li><a href="#thoughts" class="nav-link"><span class="nav-dot"></span>Thoughts</a></li>
+                <li><a href="https://github.com/liu-taotao" class="nav-link" target="_blank" rel="noopener noreferrer">Github</a></li>
+                <li><a href="mailto:brainytao@gmail.com" class="nav-link">Email</a></li>
             </ul>
-        </nav>
+            <div class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero" id="top">
+        <div class="container hero-inner">
+            <p class="hero-eyebrow">Engineer · Fujian, China · est. 2024</p>
+            <h1 class="hero-name">
+                Tao Liu
+                <span class="hero-name-cn">刘 涛 — I hope my future will be filled with more happiness.</span>
+            </h1>
+            <p class="hero-subtitle">
+                Database &amp; AI engineer at <em>CATL</em>. I collect moments, write about them,
+                and try to notice the small sparks inside an otherwise ordinary life.
+            </p>
+            <div class="hero-meta">
+                <span class="meta-chip"><span class="dot"></span> Open to work</span>
+                <span class="meta-chip"><i class="fas fa-map-marker-alt"></i> Fujian, China</span>
+                <span class="meta-chip"><i class="fas fa-briefcase"></i> Engineer @ CATL</span>
+            </div>
+            <img class="hero-avatar" src="./mark/docs/jpg/index.jpg" alt="Tao Liu" />
+        </div>
     </header>
 
-    <!-- Main content -->
-    <main class="site-main" id="main">
-        <div class="site-content" id="content">
+    <main>
+        <!-- Photo wall -->
+        <section class="section" id="life">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-num">01</span>
+                    <h2 class="section-title">Life</h2>
+                    <p class="section-sub">a peek into my life — every photo is a little memory worth keeping.</p>
+                </div>
+                <div class="photowall" id="photowall" aria-label="Photo wall"></div>
+            </div>
+        </section>
 
-            <!-- About -->
-            <section class="homepage-about" aria-label="About">
-                <img class="about-avatar" src="./mark/docs/jpg/index.jpg" alt="Tao Liu" />
-                <div class="about-body">
-                    <div class="about-meta">
-                        <span class="about-meta-item"><i class="fas fa-map-marker-alt"></i> Fujian, China</span>
-                        <span class="about-meta-item"><i class="fas fa-briefcase"></i> He's a few fries short of a Happy Meal</span>
-                    </div>
-                    <p class="about-bio">
-                        Hi, I am employed at Contemporary Amperex Technology Co., Limited (CATL) (September 2024-present) as an Engineer, primarily responsible for database and AI-related work. I earned my Bachelor's degree from <strong>Jimei University</strong> (2020-2024) and joined the Intelligent Hardware &amp; High-Performance Computing Lab in 2021, under the supervision of Prof. Xu.<br>
-                        During my studies, I interned at several institutions, including:<br>
-                        Xiamen Milesight IoT Co., Ltd. - R&amp;D Department (July-September 2023) as a Development Engineer (Intern)<br>
-                        Xiaomi Corporation - Mobile/Software Department (March-May 2024) as a Software R&amp;D Engineer (Intern)
-                    </p>
-                    <div class="about-social">
-                        <a href="mailto:brainytao@gmail.com" class="about-social-link" title="Email"><i class="fas fa-envelope"></i><span>Email</span></a>
-                        <a href="https://twitter.com/xxxxxxxxx" class="about-social-link" title="Twitter" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i><span>Twitter</span></a>
-                        <a href="https://github.com/liu-taotao" class="about-social-link" title="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i><span>GitHub</span></a>
-                        <a href="https://github.com/liu-taotao" class="about-social-link" title="Team" target="_blank" rel="noopener noreferrer"><i class="fas fa-users"></i><span>Team</span></a>
-                        <a href="https://huggingface.co/xxxxxxxxx" class="about-social-link" title="Hugging Face" target="_blank" rel="noopener noreferrer"><i class="fas fa-robot"></i><span>Hugging Face</span></a>
-                        <a href="https://stackoverflow.com/users/xxxxxxxxx" class="about-social-link" title="Stack Overflow" target="_blank" rel="noopener noreferrer"><i class="fab fa-stack-overflow"></i><span>Stack Overflow</span></a>
-                    </div>
-                    <div class="about-books">
-                        <span class="about-books-icon">🚀</span>
-                        <div class="about-books-body">
-                            <h3>The books I'm reading recently</h3>
-                            <p><strong>The Tencent Story<br>How to master project management</strong></p>
+        <!-- About -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-num">02</span>
+                    <h2 class="section-title">About</h2>
+                    <p class="section-sub">a little bit about me.</p>
+                </div>
+                <div class="about-grid reveal">
+                    <img class="about-avatar" src="./mark/docs/jpg/index.jpg" alt="Tao Liu" />
+                    <div>
+                        <div class="about-meta">
+                            <span class="about-meta-item"><i class="fas fa-map-marker-alt"></i> Fujian, China</span>
+                            <span class="about-meta-item"><i class="fas fa-briefcase"></i> Engineer @ CATL</span>
+                        </div>
+                        <div class="about-bio">
+                            <p>
+                                Hi, I am employed at <strong>Contemporary Amperex Technology Co., Limited (CATL)</strong>
+                                (September 2024–present) as an Engineer, primarily responsible for database and AI-related work.
+                                I earned my Bachelor's degree from <strong>Jimei University</strong> (2020–2024) and joined the
+                                Intelligent Hardware &amp; High-Performance Computing Lab in 2021, under the supervision of Prof. Xu.
+                            </p>
+                            <p>
+                                During my studies, I interned at several institutions — <strong>Xiamen Milesight IoT Co., Ltd.</strong>
+                                R&amp;D (July–September 2023) as a Development Engineer, and <strong>Xiaomi Corporation</strong>
+                                Mobile/Software (March–May 2024) as a Software R&amp;D Engineer.
+                            </p>
+                        </div>
+                        <div class="about-books">
+                            <span class="about-books-icon">📚</span>
+                            <div class="about-books-body">
+                                <h3>The books I'm reading recently</h3>
+                                <p><strong>The Tencent Story</strong> · <strong>How to master project management</strong></p>
+                            </div>
+                        </div>
+                        <div class="about-social">
+                            <a href="mailto:brainytao@gmail.com" class="about-social-link"><i class="fas fa-envelope"></i> Email</a>
+                            <a href="https://github.com/liu-taotao" class="about-social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="https://twitter.com/xxxxxxxxx" class="about-social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i> Twitter</a>
+                            <a href="https://huggingface.co/xxxxxxxxx" class="about-social-link" target="_blank" rel="noopener noreferrer"><i class="fas fa-robot"></i> Hugging Face</a>
+                            <a href="https://stackoverflow.com/users/xxxxxxxxx" class="about-social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-stack-overflow"></i> Stack Overflow</a>
                         </div>
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <!-- Experience -->
-            <section class="homepage-experience" aria-label="Experience">
-                <h2 class="homepage-section-heading">This is my life my experiences and my thought</h2>
-                <p class="homepage-note">* It might not be perfect or 'correct,' but it's authentically mine</p>
-                <ul class="experience-list">
+        <!-- Experience -->
+        <section class="section" id="experience">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-num">03</span>
+                    <h2 class="section-title">Experience</h2>
+                    <p class="section-sub">this is my life, my experiences, and my thought — authentically mine.</p>
+                </div>
+                <ul class="experience-list reveal">
                     <li>
-                        <span class="exp-year">2020–2024</span>
+                        <span class="exp-year">2020 — 2024</span>
                         <div class="exp-body">
                             <h3 class="exp-title">Jimei University — Electronic Information Engineering</h3>
-                            <p class="exp-desc">I didn't waste my time in university. (All my time in the laboratory and the library)</p>
+                            <p class="exp-desc">I didn't waste my time in university — all of it in the laboratory and the library.</p>
                         </div>
                     </li>
                     <li>
-                        <span class="exp-year">2024–2026</span>
+                        <span class="exp-year">2024 — 2026</span>
                         <div class="exp-body">
-                            <h3 class="exp-title">Engineer at Contemporary Amperex Technology Co., Limited (CATL)</h3>
-                            <p class="exp-desc">Database, Computer Vision, and Large Model Applications</p>
+                            <h3 class="exp-title">Engineer @ Contemporary Amperex Technology Co., Limited (CATL)</h3>
+                            <p class="exp-desc">Database, Computer Vision, and Large Model Applications.</p>
                         </div>
                     </li>
                     <li>
-                        <span class="exp-year">2026–now</span>
+                        <span class="exp-year">2026 — now</span>
                         <div class="exp-body">
-                            <h3 class="exp-title">Engineer at Contemporary Amperex Technology Co., Limited (CATL)</h3>
-                            <p class="exp-desc">AI Data Center, Claude Code, and Energy solutions</p>
+                            <h3 class="exp-title">Engineer @ Contemporary Amperex Technology Co., Limited (CATL)</h3>
+                            <p class="exp-desc">AI Data Center, Claude Code, and Energy solutions.</p>
                         </div>
                     </li>
                 </ul>
-                <p class="homepage-note">* While life can be routine, it's important to discover the sparks of joy</p>
-            </section>
-
-            <div class="homepage-layout">
-
-                <!-- Featured posts -->
-                <section class="homepage-feed-top" id="thoughts" aria-label="Selected recent thoughts">
-                    <ul class="index-lists homepage-rows" id="featured-feed"></ul>
-                </section>
-
-                <!-- Remaining posts -->
-                <section class="homepage-feed-rest" aria-label="More thoughts">
-                    <ul class="index-lists homepage-rows" id="rest-feed"></ul>
-                </section>
-
-                <!-- Sidebar: Latest -->
-                <aside class="homepage-sidebar" aria-labelledby="latest-heading">
-                    <h2 id="latest-heading" class="homepage-section-heading">Latest</h2>
-                    <section>
-                        <h3><a href="#thoughts">Blog</a></h3>
-                        <ol id="sidebar-latest"></ol>
-                    </section>
-                </aside>
-
+                <p class="section-note reveal">* while life can be routine, it's important to discover the sparks of joy.</p>
             </div>
-        </div>
+        </section>
+
+        <!-- Thoughts -->
+        <section class="section" id="thoughts">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-num">04</span>
+                    <h2 class="section-title">Thoughts</h2>
+                    <p class="section-sub">selected things I've written down over the years.</p>
+                </div>
+                <ul class="thoughts-list" id="thoughts-list"></ul>
+            </div>
+        </section>
     </main>
 
-    <!-- Retro CRT workstation (bottom-right, scrolls with the page) -->
-    <div class="tv-zone">
-        <div class="tv-robot tv-robot--f1" aria-hidden="true"><svg viewBox="0 0 100 112"><ellipse cx="50" cy="107" rx="27" ry="5.5" fill="#0a1410" opacity="0.25"></ellipse><line x1="50" y1="15" x2="50" y2="6" stroke="#0e2027" stroke-width="3" stroke-linecap="round"></line><circle class="tv-robot__glow" cx="50" cy="5" r="4.5" fill="#79efdd"></circle><circle class="tv-robot__glow" cx="50" cy="5" r="2.2" fill="#bafff4"></circle><rect x="21" y="15" width="58" height="52" rx="13" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="29" y="23" width="42" height="30" rx="7" fill="#0e2027" stroke="#2f9d97" stroke-width="2"></rect><rect x="29" y="23" width="42" height="30" rx="7" fill="#79efdd" opacity="0.07"></rect><circle cx="42" cy="36" r="3.6" fill="#79efdd"></circle><circle cx="58" cy="36" r="3.6" fill="#79efdd"></circle><path d="M44 44.5 Q50 48 56 44.5" stroke="#79efdd" stroke-width="2.4" fill="none" stroke-linecap="round"></path><rect x="10" y="28" width="9" height="24" rx="4.5" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="81" y="28" width="9" height="24" rx="4.5" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="33" y="67" width="12" height="14" rx="6" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="55" y="67" width="12" height="14" rx="6" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="29" y="78" width="19" height="9" rx="4.5" fill="#0e2027"></rect><rect x="52" y="78" width="19" height="9" rx="4.5" fill="#0e2027"></rect></svg></div>
-        <div class="tv-robot tv-robot--f2 tv-robot--flip" aria-hidden="true"><div class="tv-robot__speech">hi 👋</div><svg viewBox="0 0 100 112"><ellipse cx="50" cy="107" rx="27" ry="5.5" fill="#0a1410" opacity="0.25"></ellipse><line x1="50" y1="15" x2="50" y2="6" stroke="#0e2027" stroke-width="3" stroke-linecap="round"></line><circle class="tv-robot__glow" cx="50" cy="5" r="4.5" fill="#79efdd"></circle><circle class="tv-robot__glow" cx="50" cy="5" r="2.2" fill="#bafff4"></circle><rect x="21" y="15" width="58" height="52" rx="13" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="29" y="23" width="42" height="30" rx="7" fill="#0e2027" stroke="#2f9d97" stroke-width="2"></rect><rect x="29" y="23" width="42" height="30" rx="7" fill="#79efdd" opacity="0.07"></rect><circle cx="42" cy="36" r="3.6" fill="#79efdd"></circle><circle cx="58" cy="36" r="3.6" fill="#79efdd"></circle><path d="M44 44.5 Q50 48 56 44.5" stroke="#79efdd" stroke-width="2.4" fill="none" stroke-linecap="round"></path><rect x="10" y="28" width="9" height="24" rx="4.5" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="81" y="28" width="9" height="24" rx="4.5" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="33" y="67" width="12" height="14" rx="6" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="55" y="67" width="12" height="14" rx="6" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="29" y="78" width="19" height="9" rx="4.5" fill="#0e2027"></rect><rect x="52" y="78" width="19" height="9" rx="4.5" fill="#0e2027"></rect></svg></div>
-        <div class="tv-robot tv-robot--f3" aria-hidden="true"><svg viewBox="0 0 100 112"><ellipse cx="50" cy="107" rx="27" ry="5.5" fill="#0a1410" opacity="0.25"></ellipse><line x1="50" y1="15" x2="50" y2="6" stroke="#0e2027" stroke-width="3" stroke-linecap="round"></line><circle class="tv-robot__glow" cx="50" cy="5" r="4.5" fill="#79efdd"></circle><circle class="tv-robot__glow" cx="50" cy="5" r="2.2" fill="#bafff4"></circle><rect x="21" y="15" width="58" height="52" rx="13" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="29" y="23" width="42" height="30" rx="7" fill="#0e2027" stroke="#2f9d97" stroke-width="2"></rect><rect x="29" y="23" width="42" height="30" rx="7" fill="#79efdd" opacity="0.07"></rect><circle cx="42" cy="36" r="3.6" fill="#79efdd"></circle><circle cx="58" cy="36" r="3.6" fill="#79efdd"></circle><path d="M44 44.5 Q50 48 56 44.5" stroke="#79efdd" stroke-width="2.4" fill="none" stroke-linecap="round"></path><rect x="10" y="28" width="9" height="24" rx="4.5" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="81" y="28" width="9" height="24" rx="4.5" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="33" y="67" width="12" height="14" rx="6" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="55" y="67" width="12" height="14" rx="6" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="29" y="78" width="19" height="9" rx="4.5" fill="#0e2027"></rect><rect x="52" y="78" width="19" height="9" rx="4.5" fill="#0e2027"></rect></svg></div>
-        <div class="tv-robot tv-robot--f4 tv-robot--flip" aria-hidden="true"><svg viewBox="0 0 100 112"><ellipse cx="50" cy="107" rx="27" ry="5.5" fill="#0a1410" opacity="0.25"></ellipse><line x1="50" y1="15" x2="50" y2="6" stroke="#0e2027" stroke-width="3" stroke-linecap="round"></line><circle class="tv-robot__glow" cx="50" cy="5" r="4.5" fill="#79efdd"></circle><circle class="tv-robot__glow" cx="50" cy="5" r="2.2" fill="#bafff4"></circle><rect x="21" y="15" width="58" height="52" rx="13" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="29" y="23" width="42" height="30" rx="7" fill="#0e2027" stroke="#2f9d97" stroke-width="2"></rect><rect x="29" y="23" width="42" height="30" rx="7" fill="#79efdd" opacity="0.07"></rect><circle cx="42" cy="36" r="3.6" fill="#79efdd"></circle><circle cx="58" cy="36" r="3.6" fill="#79efdd"></circle><path d="M44 44.5 Q50 48 56 44.5" stroke="#79efdd" stroke-width="2.4" fill="none" stroke-linecap="round"></path><rect x="10" y="28" width="9" height="24" rx="4.5" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="81" y="28" width="9" height="24" rx="4.5" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="33" y="67" width="12" height="14" rx="6" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="55" y="67" width="12" height="14" rx="6" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="29" y="78" width="19" height="9" rx="4.5" fill="#0e2027"></rect><rect x="52" y="78" width="19" height="9" rx="4.5" fill="#0e2027"></rect></svg></div>
-        <div class="tv-scene is-idle is-power-on" id="tv-module" role="button" aria-label="Photo slideshow workstation" title="Click to turn on/off">
-            <div class="tv-glow"></div>
-            <div class="tv-robot tv-robot--main" aria-hidden="true">
-                <div class="tv-robot__speech">memories 📺</div>
-                <svg viewBox="0 0 100 112"><ellipse cx="50" cy="107" rx="27" ry="5.5" fill="#0a1410" opacity="0.25"></ellipse><line x1="50" y1="15" x2="50" y2="6" stroke="#0e2027" stroke-width="3" stroke-linecap="round"></line><circle class="tv-robot__glow" cx="50" cy="5" r="4.5" fill="#79efdd"></circle><circle class="tv-robot__glow" cx="50" cy="5" r="2.2" fill="#bafff4"></circle><rect x="21" y="15" width="58" height="52" rx="13" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="29" y="23" width="42" height="30" rx="7" fill="#0e2027" stroke="#2f9d97" stroke-width="2"></rect><rect x="29" y="23" width="42" height="30" rx="7" fill="#79efdd" opacity="0.07"></rect><circle cx="42" cy="36" r="3.6" fill="#79efdd"></circle><circle cx="58" cy="36" r="3.6" fill="#79efdd"></circle><path d="M44 44.5 Q50 48 56 44.5" stroke="#79efdd" stroke-width="2.4" fill="none" stroke-linecap="round"></path><rect x="10" y="28" width="9" height="24" rx="4.5" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="81" y="28" width="9" height="24" rx="4.5" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="33" y="67" width="12" height="14" rx="6" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="55" y="67" width="12" height="14" rx="6" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="29" y="78" width="19" height="9" rx="4.5" fill="#0e2027"></rect><rect x="52" y="78" width="19" height="9" rx="4.5" fill="#0e2027"></rect></svg>
-            </div>
-            <div class="tv-robot tv-robot--side" aria-hidden="true">
-                <svg viewBox="0 0 100 112"><ellipse cx="50" cy="107" rx="27" ry="5.5" fill="#0a1410" opacity="0.25"></ellipse><line x1="50" y1="15" x2="50" y2="6" stroke="#0e2027" stroke-width="3" stroke-linecap="round"></line><circle class="tv-robot__glow" cx="50" cy="5" r="4.5" fill="#79efdd"></circle><circle class="tv-robot__glow" cx="50" cy="5" r="2.2" fill="#bafff4"></circle><rect x="21" y="15" width="58" height="52" rx="13" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="29" y="23" width="42" height="30" rx="7" fill="#0e2027" stroke="#2f9d97" stroke-width="2"></rect><rect x="29" y="23" width="42" height="30" rx="7" fill="#79efdd" opacity="0.07"></rect><circle cx="42" cy="36" r="3.6" fill="#79efdd"></circle><circle cx="58" cy="36" r="3.6" fill="#79efdd"></circle><path d="M44 44.5 Q50 48 56 44.5" stroke="#79efdd" stroke-width="2.4" fill="none" stroke-linecap="round"></path><rect x="10" y="28" width="9" height="24" rx="4.5" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="81" y="28" width="9" height="24" rx="4.5" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="33" y="67" width="12" height="14" rx="6" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="55" y="67" width="12" height="14" rx="6" fill="#1c1e24" stroke="#0e2027" stroke-width="2.5"></rect><rect x="29" y="78" width="19" height="9" rx="4.5" fill="#0e2027"></rect><rect x="52" y="78" width="19" height="9" rx="4.5" fill="#0e2027"></rect></svg>
-            </div>
-            <div class="tv-monitor">
-                <div class="tv-bezel">
-                    <div class="tv-screen" role="application" tabindex="0">
-                        <svg class="tv-filter-svg" aria-hidden="true" focusable="false">
-                            <filter id="tv-crt-filter" height="112%" width="112%" x="-6%" y="-6%">
-                                <feTurbulence baseFrequency="0.012 0.018" numOctaves="1" result="warp" seed="8" type="fractalNoise"></feTurbulence>
-                                <feDisplacementMap in="SourceGraphic" in2="warp" scale="6" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
-                            </filter>
-                        </svg>
-                        <div class="tv-crt-content" id="tv-screen-inner"></div>
-                        <div class="tv-scanlines"></div>
-                        <div class="tv-rgb"></div>
-                        <div class="tv-glass"></div>
-                        <div class="tv-roll"></div>
-                        <div class="tv-vignette"></div>
-                        <div class="tv-poweroff"></div>
-                    </div>
-                </div>
-                <div class="tv-controls">
-                    <span class="tv-mark"><i></i><span>Photo Memories</span></span>
-                    <span class="tv-knob"></span>
-                    <span class="tv-knob"></span>
-                    <button class="tv-power" type="button" aria-label="Power off workstation">
-                        <span class="tv-led"></span><span>power</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- Footer -->
-    <footer class="site-footer" id="footer">
-        <div class="footer-grid">
+    <footer class="footer" id="footer">
+        <div class="container footer-inner">
             <div class="footer-left">
-                <img id="footer-avatar" class="footer-avatar" alt="Tao Liu" width="80" height="80" src="./mark/docs/jpg/index.jpg" />
-                <ul>
-                    <li><a href="mailto:brainytao@gmail.com">brainytao@gmail.com</a></li>
-                    <li><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC-BY-NC-SA</a> license</li>
-                </ul>
+                <div class="footer-brand">
+                    Tao Liu
+                    <small>刘 涛 · thanks for stopping by</small>
+                </div>
+                <a class="footer-email" href="mailto:brainytao@gmail.com">brainytao@gmail.com</a>
             </div>
-            <div class="footer-right">
-                <ul>
-                    <li><a href="https://github.com/liu-taotao" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                    <li><a href="https://twitter.com/xxxxxxxxx" target="_blank" rel="noopener noreferrer">Twitter</a></li>
-                    <li><a href="https://huggingface.co/xxxxxxxxx" target="_blank" rel="noopener noreferrer">Hugging Face</a></li>
-                    <li><a href="https://stackoverflow.com/users/xxxxxxxxx" target="_blank" rel="noopener noreferrer">Stack Overflow</a></li>
-                </ul>
+            <div class="footer-links">
+                <a href="https://github.com/liu-taotao" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://twitter.com/xxxxxxxxx" target="_blank" rel="noopener noreferrer">Twitter</a>
+                <a href="https://huggingface.co/xxxxxxxxx" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+                <a href="https://stackoverflow.com/users/xxxxxxxxx" target="_blank" rel="noopener noreferrer">Stack Overflow</a>
             </div>
         </div>
-        <p class="footer-copyright">&copy; 2026 liu-taotao. All rights reserved.</p>
+        <div class="container footer-bottom">
+            <span>&copy; 2026 liu-taotao. All rights reserved.</span>
+            <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC-BY-NC-SA</a>
+        </div>
     </footer>
 
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous">&#10094;</button>
+        <img src="" alt="" id="lightbox-img">
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next">&#10095;</button>
+        <span class="lightbox-count" id="lightbox-count"></span>
+    </div>
+
     <script src="script.js"></script>
-    <script src="tv.js"></script>
 </body>
 </html>
