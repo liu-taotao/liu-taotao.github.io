@@ -54,7 +54,7 @@ const docTitles={
   'life.md':'Never give up',
   'different.md':'This is a unique story',
   'ahaha.md':'A different kind of feeling',
-  'kind.md':'A different kind of feeling'
+  // 'kind.md':'A different kind of feeling'
 };
 
 // ── Update Prev/Next button titles ──
