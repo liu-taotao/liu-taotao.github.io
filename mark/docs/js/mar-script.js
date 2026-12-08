@@ -28,7 +28,7 @@ function getUrlParameter(name){
 // ── Docs list ──
 const docsList=[
   'vilasr.md','vacalith.md','begin.md','thought.md','fun.md','head.md','movie.md','heart.md','pm.md','self.md',
-  'mind.md','pain.md','amazing.md','cool.md','badday.md', 'move.md', 'life.md', 'different.md', 'ahaha.md', 'kind.md'
+  'mind.md','pain.md','amazing.md','cool.md','badday.md', 'move.md', 'life.md', 'different.md', 'ahaha.md',
 ];
 const docFile=getUrlParameter('doc')||'vilasr.md';
 const currentIdx=docsList.indexOf(docFile);
