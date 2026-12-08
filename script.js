@@ -116,25 +116,25 @@ if (lightbox) {
 // THOUGHTS (blog list)
 // ═══════════════════════════════════════════════════════════════════
 const ARTICLES = [
-  { num: '01', doc: 'vilasr.md',   title: "The initial stage was filled with frustration and confusion", date: '2020–2021' },
-  { num: '02', doc: 'vacalith.md', title: "I'm stuck in the same daily loop. Where's the happiness?", date: '2022–2024' },
-  { num: '08', doc: 'begin.md',    title: 'Every story has to have a beginning', date: '2023–2024' },
-  { num: '03', doc: 'thought.md',  title: 'My thoughts have gradually changed', date: '2024–2025' },
-  { num: '06', doc: 'fun.md',      title: 'I dream of happiness like this', date: '2025-09-27' },
-  { num: '09', doc: 'head.md',     title: 'Finally starting to use my head', date: '2025-10-13' },
-  { num: '10', doc: 'heart.md',    title: 'Thoughts evolve alongside life experiences', date: '2025-12-09' },
-  { num: '11', doc: 'movie.md',    title: 'My favorite movie', date: '2025-12-08' },
-  { num: '07', doc: 'pm.md',       title: "I've become curious about project management", date: '2025-12-23' },
-  { num: '04', doc: 'self.md',     title: 'The time has come for me to finally introduce myself', date: '2025-12-31' },
-  { num: '05', doc: 'mind.md',     title: 'What is the true story, after all?', date: '2026-01-15' },
-  { num: '12', doc: 'pain.md',     title: 'a painful story', date: '2026-01-26' },
-  { num: '13', doc: 'amazing.md',  title: 'a totally crazy story', date: '2026-06-07' },
-  { num: '14', doc: 'cool.md',     title: 'a draining storyline', date: '2026-06-27' },
-  { num: '15', doc: 'badday.md',   title: "I'm always thinking—I've got so many dreams I want to make real", date: '2026-07-08' },
-  { num: '16', doc: 'move.md',     title: 'The most important thing right now', date: '2026-08-11' },
-  { num: '17', doc: 'life.md',     title: 'While the result is certainly important, the process is equally significant', date: '2026-09-13' },
-  { num: '18', doc: 'different.md', title: 'This is a unique story', date: '2026-09-23' },
-  { num: '19', doc: 'ahaha.md',    title: "A different kind of feeling", date: '2026-12-03' },
+  { num: '01', doc: 'vilasr.md',   title: "The initial stage was filled with frustration and confusion", date: '2020–2021', desc: 'The early university years — settling in, military training, library duty, and finding my way into the lab.' },
+  { num: '02', doc: 'vacalith.md', title: "I'm stuck in the same daily loop. Where's the happiness?", date: '2022–2024', desc: 'Later university years — lab life, job hunting, and the internship that led to Xiaomi.' },
+  { num: '08', doc: 'begin.md',    title: 'Every story has to have a beginning', date: '2023–2024', desc: 'Leaving for Nanjing, finding a place to live, and the first taste of working life.' },
+  { num: '03', doc: 'thought.md',  title: 'My thoughts have gradually changed', date: '2024–2025', desc: 'Learning to communicate and read people instead of second-guessing myself.' },
+  { num: '06', doc: 'fun.md',      title: 'I dream of happiness like this', date: '2025-09-27', desc: 'Imagining what happiness could look like — and building this very site.' },
+  { num: '09', doc: 'head.md',     title: 'Finally starting to use my head', date: '2025-10-13', desc: 'Keeping calm and talking things through when emotions run high.' },
+  { num: '10', doc: 'heart.md',    title: 'Thoughts evolve alongside life experiences', date: '2025-12-09', desc: 'The small rituals of long train journeys and learning how to buy the right ticket.' },
+  { num: '11', doc: 'movie.md',    title: 'My favorite movie', date: '2025-12-08', desc: 'The animated films that keep me imagining.' },
+  { num: '07', doc: 'pm.md',       title: "I've become curious about project management", date: '2025-12-23', desc: 'Getting curious about project management.' },
+  { num: '04', doc: 'self.md',     title: 'The time has come for me to finally introduce myself', date: '2025-12-31', desc: 'A short introduction, in my own words.' },
+  { num: '05', doc: 'mind.md',     title: 'What is the true story, after all?', date: '2026-01-15', desc: 'On persistence, goals, and finding the things worth holding on to.' },
+  { num: '12', doc: 'pain.md',     title: 'a painful story', date: '2026-01-26', desc: 'A scooter spill and the lesson that it pays to slow down.' },
+  { num: '13', doc: 'amazing.md',  title: 'a totally crazy story', date: '2026-06-07', desc: 'An unexpected internal transfer to a new AI data-center team.' },
+  { num: '14', doc: 'cool.md',     title: 'a draining storyline', date: '2026-06-27', desc: 'A last-minute, sleep-deprived trip to Beijing.' },
+  { num: '15', doc: 'badday.md',   title: "I'm always thinking—I've got so many dreams I want to make real", date: '2026-07-08', desc: 'Anxiety, exhaustion, and the search for some balance.' },
+  { num: '16', doc: 'move.md',     title: 'The most important thing right now', date: '2026-08-11', desc: 'Feeling lost, and what talking to seniors taught me.' },
+  { num: '17', doc: 'life.md',     title: 'While the result is certainly important, the process is equally significant', date: '2026-09-13', desc: 'Emotions, old friends, and learning to take it slow.' },
+  { num: '18', doc: 'different.md', title: 'This is a unique story', date: '2026-09-23', desc: 'A long self-reflection and a goodbye to a past version of myself.' },
+  { num: '19', doc: 'ahaha.md',    title: "A different kind of feeling", date: '2026-12-03', desc: 'Nailing a big presentation and the feeling of finally being seen.' },
   // { num: '20', doc: 'kind.md',     title: "A different kind of feeling", date: '2026-12-10' },
 ];
 
@@ -158,6 +158,9 @@ function renderThoughts() {
     date.textContent = a.date;
     li.appendChild(date);
 
+    const body = document.createElement('div');
+    body.className = 'thought-body';
+
     const title = document.createElement('h3');
     title.className = 'thought-title';
     const link = document.createElement('a');
@@ -166,7 +169,16 @@ function renderThoughts() {
     link.rel = 'noopener noreferrer';
     link.textContent = a.title;
     title.appendChild(link);
-    li.appendChild(title);
+    body.appendChild(title);
+
+    if (a.desc) {
+      const desc = document.createElement('p');
+      desc.className = 'thought-desc';
+      desc.textContent = a.desc;
+      body.appendChild(desc);
+    }
+
+    li.appendChild(body);
 
     const arrow = document.createElement('span');
     arrow.className = 'thought-arrow';
