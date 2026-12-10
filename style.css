@@ -124,6 +124,65 @@ ul, ol { list-style: none; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
+   SPLASH / LOADING SCREEN (mimics nhiyngo.com — curved-end rising)
+   ═══════════════════════════════════════════════════════════════════════ */
+body.splash-lock { overflow: hidden; }
+
+/* Ink curtain: full screen, its bottom edge is a downward arc that rises on exit */
+.splash {
+  position: fixed; inset: 0; z-index: 99995;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; cursor: pointer;
+  will-change: transform;
+}
+.splash-fill { position: absolute; top: 0; left: 0; z-index: 0; }
+.splash-fill-path { fill: var(--ink); }
+
+.splash-content {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 0.9rem;
+  padding: 0 var(--gutter);
+}
+.loading-wrap { overflow: hidden; }
+.splash .loading-text {
+  display: inline-block; transform: translateY(120%);
+  animation: splashRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.splash .loading-text.d2 { animation-delay: 0.14s; }
+
+.splash-name {
+  font-weight: 800; font-size: clamp(3rem, 10vw, 7rem);
+  line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase;
+  color: var(--paper);
+}
+.splash-sub {
+  font-size: clamp(0.9rem, 2vw, 1.15rem); color: rgba(244, 244, 241, 0.68);
+  max-width: 30em; line-height: 1.5;
+}
+.splash-loading, .splash-year {
+  position: absolute; bottom: clamp(1.4rem, 4vw, 2.6rem); z-index: 2;
+  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em;
+  color: rgba(244, 244, 241, 0.6);
+  animation: splashFade 0.6s ease 0.5s both;
+}
+.splash-loading { left: var(--gutter); }
+.splash-year { right: var(--gutter); }
+.splash .dots { animation: blink 1.3s infinite; }
+
+/* custom cursor turns light while the dark curtain is up */
+body.splash-lock .cursor-dot { background: var(--paper); }
+body.splash-lock .cursor-ring { border-color: rgba(244, 244, 241, 0.6); }
+
+@keyframes splashRise { to { transform: translateY(0); } }
+@keyframes splashFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes blink { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .splash .loading-text { animation: none; transform: none; }
+  .splash-loading, .splash-year { animation: none; opacity: 1; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
    NAVIGATION
    ═══════════════════════════════════════════════════════════════════════ */
 .navbar {
@@ -223,7 +282,15 @@ ul, ol { list-style: none; }
 /* ═══════════════════════════════════════════════════════════════════════
    SECTION SHELL
    ═══════════════════════════════════════════════════════════════════════ */
-.section { padding: clamp(4rem, 10vw, 8rem) 0; border-top: 1px solid var(--line); }
+.section {
+  position: relative;
+  padding: clamp(4rem, 10vw, 8rem) 0;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  border-radius: 2.5rem 2.5rem 0 0;
+  box-shadow: 0 -18px 55px rgba(11, 11, 10, 0.06);
+  will-change: transform;
+}
 .section-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: clamp(2rem, 5vw, 4rem); }
 .section-num { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-3); }
 .section-title {
@@ -386,12 +453,16 @@ ul, ol { list-style: none; }
 /* ═══════════════════════════════════════════════════════════════════════
    REVEAL ANIMATION
    ═══════════════════════════════════════════════════════════════════════ */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
-.reveal.in { opacity: 1; transform: translateY(0); }
-.reveal[data-delay="1"] { transition-delay: 0.08s; }
-.reveal[data-delay="2"] { transition-delay: 0.16s; }
-.reveal[data-delay="3"] { transition-delay: 0.24s; }
-.reveal[data-delay="4"] { transition-delay: 0.32s; }
+.reveal { opacity: 0; transform: translateY(28px); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Character-rise masks for split section titles (mimics nhiyngo.com) */
+.char-mask { display: inline-block; overflow: hidden; vertical-align: bottom; }
+.char { display: inline-block; will-change: transform; }
+
+/* Lenis smooth scroll (disable native smooth to avoid conflict) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 /* Back to top */
 .back-to-top {

@@ -9,6 +9,12 @@ const navToggle = document.getElementById('nav-toggle');
 const navMenu = document.getElementById('nav-menu');
 const scrollProgress = document.getElementById('scroll-progress');
 
+// ── Animation stack (GSAP + Lenis, mimics nhiyngo.com) ──
+let lenis = null;
+if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
 // ═══════════════════════════════════════════════════════════════════
 // PHOTO WALL
 // ═══════════════════════════════════════════════════════════════════
@@ -82,11 +88,13 @@ function openLightbox(i) {
   lightbox.classList.add('open');
   lightbox.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+  if (lenis) lenis.stop();
 }
 function closeLightbox() {
   lightbox.classList.remove('open');
   lightbox.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  if (lenis) lenis.start();
 }
 function renderLightbox() {
   const name = PHOTOS[currentIndex];
@@ -240,14 +248,51 @@ function initMagnetic() {
 }
 
 // ═══════════════════════════════════════════════════════════════════
-// REVEAL ON SCROLL
+// SPLIT TEXT + REVEAL ON SCROLL (mimics nhiyngo.com)
 // ═══════════════════════════════════════════════════════════════════
-function initReveal() {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+function splitToChars(el) {
+  const text = el.textContent.replace(/\s+/g, ' ').trim();
+  el.setAttribute('aria-label', text);
+  el.textContent = '';
+  const mask = document.createElement('span');
+  mask.className = 'char-mask';
+  text.split('').forEach(ch => {
+    const s = document.createElement('span');
+    s.className = 'char';
+    s.textContent = ch === ' ' ? ' ' : ch;
+    mask.appendChild(s);
+  });
+  el.appendChild(mask);
+  return mask.querySelectorAll('.char');
+}
 
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+function initReveal() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    return;
+  }
+
+  // Big section titles: character-by-character rise
+  gsap.utils.toArray('.section-title').forEach(title => {
+    const chars = splitToChars(title);
+    gsap.fromTo(chars,
+      { yPercent: 120, opacity: 0 },
+      {
+        yPercent: 0, opacity: 1, duration: 0.7, ease: 'power4.out', stagger: 0.025,
+        scrollTrigger: { trigger: title, start: 'top 88%', toggleActions: 'play none none reverse' }
+      });
+  });
+
+  // Everything else: fade + slide up, reversible
+  gsap.utils.toArray('.reveal').forEach(el => {
+    gsap.fromTo(el,
+      { opacity: 0, y: 30 },
+      {
+        opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none reverse' }
+      });
+  });
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -272,7 +317,10 @@ function initNav() {
   backToTop.innerHTML = '<i class="fas fa-arrow-up"></i>';
   backToTop.setAttribute('aria-label', 'Back to top');
   document.body.appendChild(backToTop);
-  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  backToTop.addEventListener('click', () => {
+    if (lenis) lenis.scrollTo(0, { duration: 1.2 });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   function onScroll() {
     const y = window.scrollY;
@@ -288,13 +336,152 @@ function initNav() {
 }
 
 // ═══════════════════════════════════════════════════════════════════
+// SPLASH / LOADING SCREEN (curved-end rising, mimics nhiyngo.com)
+// ═══════════════════════════════════════════════════════════════════
+function initSplash() {
+  const splash = document.getElementById('splash');
+  if (!splash) return;
+  const path = splash.querySelector('.splash-fill-path');
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DURATION = reduce ? 700 : 1400;
+  let dismissed = false;
+
+  const easeInOut = p => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+
+  function dismiss() {
+    if (dismissed) return;
+    dismissed = true;
+    document.dispatchEvent(new CustomEvent('splash:done'));
+
+    if (reduce) {
+      splash.remove();
+      document.body.classList.remove('splash-lock');
+      if (lenis) lenis.start();
+      return;
+    }
+
+    const W = window.innerWidth, H = window.innerHeight;
+    const dip = Math.min(H * 0.22, 260);
+    const t0 = performance.now();
+    const D = 1000;
+
+    function frame(now) {
+      const p = Math.min(1, (now - t0) / D);
+      const e = easeInOut(p);
+      splash.style.transform = 'translateY(' + (-e * 100) + '%)';
+      if (path) {
+        const d = dip * (1 - e);
+        path.setAttribute('d', 'M0 0 L' + W + ' 0 L' + W + ' ' + H + ' Q' + (W / 2) + ' ' + (H + d) + ' 0 ' + H + ' Z');
+      }
+      if (p < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        splash.remove();
+        document.body.classList.remove('splash-lock');
+        if (lenis) lenis.start();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  document.body.classList.add('splash-lock');
+  if (lenis) lenis.stop();
+  splash.addEventListener('click', dismiss);
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') dismiss();
+  });
+  window.setTimeout(dismiss, DURATION);
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// SMOOTH SCROLL (Lenis) — the "not stiff" feel
+// ═══════════════════════════════════════════════════════════════════
+function initSmoothScroll() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (typeof Lenis === 'undefined') return;
+
+  lenis = new Lenis({ duration: 1.2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+
+  if (typeof ScrollTrigger !== 'undefined') {
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(time => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // Smooth in-page anchor navigation
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          lenis.scrollTo(target, { offset: -80, duration: 1.4 });
+        }
+      }
+    });
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// SCROLL-DRIVEN EFFECTS (凹凸滑动 + hero, mimics nhiyngo.com)
+// ═══════════════════════════════════════════════════════════════════
+function initScrollEffects() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+  // Hero: fade + scale as it scrolls away
+  gsap.to('.hero', {
+    opacity: 0.45, scale: 0.92, transformOrigin: 'center top', ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', scrub: 1 }
+  });
+
+  // Sections: curved panels slide up + scale into place as they enter
+  gsap.utils.toArray('.section').forEach(section => {
+    gsap.fromTo(section,
+      { y: 70, scale: 0.97, transformOrigin: 'center top' },
+      {
+        y: 0, scale: 1, ease: 'none',
+        scrollTrigger: { trigger: section, start: 'top bottom', end: 'top 30%', scrub: 1 }
+      });
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// HERO ENTRANCE (choreographed after splash, mimics nhiyngo.com)
+// ═══════════════════════════════════════════════════════════════════
+function initHeroEntrance() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (typeof gsap === 'undefined') return;
+
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo('.hero-eyebrow', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' })
+    .fromTo('.hero-name', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' }, '-=0.35')
+    .fromTo('.hero-subtitle', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }, '-=0.45')
+    .fromTo('.hero-meta .meta-chip', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', stagger: 0.06 }, '-=0.4')
+    .fromTo('.hero-avatar', { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: 'power3.out' }, '-=0.5');
+
+  const play = () => tl.play();
+  if (document.getElementById('splash')) {
+    document.addEventListener('splash:done', play, { once: true });
+  } else {
+    play();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════════════════════
 document.addEventListener('DOMContentLoaded', () => {
+  initSmoothScroll();
+  initSplash();
   buildPhotoWall();
   renderThoughts();
   initCursor();
   initMagnetic();
   initReveal();
   initNav();
+  initScrollEffects();
+  initHeroEntrance();
 });

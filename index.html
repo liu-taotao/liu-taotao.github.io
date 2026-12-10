@@ -12,6 +12,29 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
+    <!-- Splash / Loading screen (mimics nhiyngo.com — curved-end rising) -->
+    <div class="splash" id="splash" role="status" aria-label="Loading">
+        <svg class="splash-fill" aria-hidden="true" preserveAspectRatio="none"
+             style="position:absolute;top:0;left:0;width:100%;height:calc(100% + 300px);display:block;pointer-events:none">
+            <path class="splash-fill-path" fill="#0b0b0a"></path>
+        </svg>
+        <div class="splash-content">
+            <div class="loading-wrap"><h3 class="splash-name"><span class="loading-text">Tao Liu</span></h3></div>
+            <div class="loading-wrap"><p class="splash-sub"><span class="loading-text d2">刘 涛 — I hope my future will be filled with more happiness.</span></p></div>
+        </div>
+        <p class="splash-loading"><span>Loading<span class="dots">…</span></span></p>
+        <span class="splash-year">© 2026</span>
+    </div>
+    <script>
+        (function () {
+            var p = document.querySelector('.splash-fill-path');
+            if (!p) return;
+            var W = window.innerWidth, H = window.innerHeight;
+            var dip = Math.min(H * 0.22, 260);
+            p.setAttribute('d', 'M0 0 L' + W + ' 0 L' + W + ' ' + H + ' Q' + (W / 2) + ' ' + (H + dip) + ' 0 ' + H + ' Z');
+        })();
+    </script>
+
     <!-- Custom cursor -->
     <div class="cursor-dot" id="cursor-dot"></div>
     <div class="cursor-ring" id="cursor-ring"></div>
@@ -202,6 +225,9 @@
         <span class="lightbox-count" id="lightbox-count"></span>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
