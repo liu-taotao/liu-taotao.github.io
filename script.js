@@ -344,7 +344,7 @@ function initSplash() {
   const path = splash.querySelector('.splash-fill-path');
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const DURATION = reduce ? 700 : 1400;
+  const DURATION = reduce ? 700 : 3000;
   let dismissed = false;
 
   const easeInOut = p => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
